@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations Overview | Smart Traffic</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="dashboard" data-title="Operations Overview">
+<div id="pageContent" class="page-content">
+<div class="page-heading"><div><div class="eyebrow">SYSTEM OVERVIEW</div><h1>Traffic operations dashboard</h1><p>Monitor the intersection simulation, stored traffic records, and system events.</p></div><div class="action-row"><a class="btn-primary" href="simulation.html">▶ Open live simulation</a><a class="btn-ghost" href="analytics.html">View analytics ↗</a></div></div>
+<div class="grid metric-grid">
+ <div class="metric-card" style="--glow:#48d7d0"><div class="metric-top"><span>TRAFFIC SNAPSHOTS</span><span class="metric-icon">▤</span></div><div class="metric-value" id="mSnapshots">—</div><div class="metric-note">Saved simulation records</div></div>
+ <div class="metric-card" style="--glow:#58a6ff"><div class="metric-top"><span>VEHICLES PASSED</span><span class="metric-icon">➜</span></div><div class="metric-value" id="mPassed">—</div><div class="metric-note">Latest recorded total</div></div>
+ <div class="metric-card" style="--glow:#f3c969"><div class="metric-top"><span>PEAK WAITING</span><span class="metric-icon">◷</span></div><div class="metric-value" id="mWaiting">—</div><div class="metric-note">Highest waiting count in saved records</div></div>
+ <div class="metric-card" style="--glow:#ff6b6b"><div class="metric-top"><span>EMERGENCY EVENTS</span><span class="metric-icon">⚑</span></div><div class="metric-value" id="mEmergency">—</div><div class="metric-note">Recorded emergency vehicles</div></div>
+</div>
+<div class="grid panel-grid">
+ <section class="panel"><div class="panel-head"><div><h2>Latest traffic by direction</h2><div class="panel-subtitle">Vehicle counts from the latest saved snapshot</div></div><span class="status-tag" id="trafficTag">WAITING FOR DATA</span></div><div class="direction-list" id="directionBars"><div class="activity-empty">Loading traffic statistics...</div></div><p class="panel-subtitle" id="latestSnapshot" style="margin:15px 0 0"></p></section>
+ <section class="panel"><div class="panel-head"><div><h2>Intersection signal overview</h2><div class="panel-subtitle">Signal state from the latest saved snapshot (not a physical signal controller)</div></div><span class="status-tag">SIMULATED</span></div><div class="signal-list" id="signalOverview"><div class="signal-box"><div class="signal-lamps"><i class="lamp red"></i><i class="lamp yellow"></i><i class="lamp green"></i></div><b>North</b><small>No data yet</small></div><div class="signal-box"><div class="signal-lamps"><i class="lamp red"></i><i class="lamp yellow"></i><i class="lamp green"></i></div><b>South</b><small>No data yet</small></div><div class="signal-box"><div class="signal-lamps"><i class="lamp red"></i><i class="lamp yellow"></i><i class="lamp green"></i></div><b>East</b><small>No data yet</small></div><div class="signal-box"><div class="signal-lamps"><i class="lamp red"></i><i class="lamp yellow"></i><i class="lamp green"></i></div><b>West</b><small>No data yet</small></div></div><div class="notice" style="margin:16px 0 0">Start the simulation to generate traffic snapshots and emergency event records. They are saved in this browser (LocalStorage).</div></section>
+</div>
+<div class="grid panel-grid" style="margin-top:16px">
+ <section class="panel"><div class="panel-head"><h2>Recent traffic activity</h2><a class="panel-subtitle" href="admin.html">View all logs ↗</a></div><div class="table-wrap"><table><thead><tr><th>Recorded</th><th>State</th><th>Mode</th><th>Waiting</th><th>Passed</th></tr></thead><tbody id="recentTraffic"><tr><td colspan="5">Loading...</td></tr></tbody></table></div></section>
+ <section class="panel"><div class="panel-head"><h2>Quick access</h2><span class="panel-subtitle">System modules</span></div><div class="activity-list">
+ <a class="activity-item" href="simulation.html"><span class="activity-icon">◉</span><span><b>Live traffic simulation</b><small>Run, pause, reset, and control traffic phases</small></span></a>
+ <a class="activity-item" href="analytics.html"><span class="activity-icon">▥</span><span><b>Traffic analytics</b><small>Review saved traffic volume and history</small></span></a>
+ <a class="activity-item" href="emergency.html"><span class="activity-icon">⚑</span><span><b>Emergency monitoring</b><small>Review ambulance and fire truck events</small></span></a>
+ <a class="activity-item" href="settings.html"><span class="activity-icon">⚙</span><span><b>System settings</b><small>Configure the simulation vehicle generation rate</small></span></a>
+ </div></section>
+</div>
+</div>
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/dashboard.js"></script>
+</body>
+</html>

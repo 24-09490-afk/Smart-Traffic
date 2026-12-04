@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Traffic Simulation | Smart Traffic</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="simulation" data-title="Live Traffic Simulation">
+<div id="pageContent" class="page-content">
+<div class="sim-toolbar">
+    <div>
+        <div class="eyebrow">INTERSECTION CONTROL</div>
+        <h1>Live Traffic Simulation</h1>
+        <p>Adaptive signal phases, vehicle flow, and emergency priority demonstration.</p>
+    </div>
+    <a class="btn-ghost" href="dashboard.html">← Back to overview</a>
+</div>
+
+<main>
+    <section class="sim">
+        <canvas id="cv" width="1000" height="1000"></canvas>
+    </section>
+
+    <aside>
+        <div class="card timer">
+            <h2>Phase Timer</h2>
+            <div class="badge idle" id="mode">Idle</div>
+            <div class="big" id="timer">--</div>
+            <div id="tlabel" class="muted">Simulation not started</div>
+            <div>Active: <b id="phase">None</b></div>
+            <div>Next: <b id="next">-</b></div>
+        </div>
+
+        <div class="card">
+            <h2>Traffic Monitor</h2>
+            <div id="dirs">
+                <div class="dir" id="d0"></div>
+                <div class="dir" id="d1"></div>
+                <div class="dir" id="d2"></div>
+                <div class="dir" id="d3"></div>
+            </div>
+        </div>
+
+        <div class="card" id="emgCard">
+            <h2>Emergency Monitor</h2>
+            <div id="emg">No emergency vehicle detected</div>
+        </div>
+
+        <div class="card">
+            <h2>Simulation Statistics</h2>
+            <div id="stats" class="grid"></div>
+        </div>
+
+        <div class="card db-status-card">
+            <h2>Browser Storage</h2>
+            <div class="db-status">
+                <span id="dbDot" class="db-dot offline"></span>
+                <b id="dbStatus">Checking storage...</b>
+            </div>
+            <small id="dbMessage" class="muted">
+                Traffic summaries are saved automatically to this browser's LocalStorage.
+            </small>
+        </div>
+
+        <div class="card">
+            <h2>Simulation Controls</h2>
+
+            <div class="btns">
+                <button id="bStart" class="primary">Start Simulation</button>
+                <button id="bPause">Pause Simulation</button>
+                <button id="bResume">Resume Simulation</button>
+                <button id="bReset">Reset Simulation</button>
+                <button id="bAdd">Add Vehicles</button>
+                <button id="bEmg" class="alert">Add Emergency Vehicle</button>
+            </div>
+
+            <label class="rate">
+                Vehicle generation: <b id="rateV">0.8</b>/s
+                <input id="rate" type="range" min="0" max="2" step="0.1" value="0.8">
+            </label>
+
+            <h2>Manual Signal Mode</h2>
+
+            <div class="btns small" id="manual">
+                <button data-m="N">North</button>
+                <button data-m="S">South</button>
+                <button data-m="E">East</button>
+                <button data-m="W">West</button>
+                <button data-m="" class="primary">Back to Adaptive</button>
+            </div>
+        </div>
+    </aside>
+</main>
+</div>
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/hardware.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/simulation.js"></script>
+</body>
+</html>
